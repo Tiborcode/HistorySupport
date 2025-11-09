@@ -1,0 +1,14 @@
+{% extends 'app_1/base.html' %}
+{% block content %}
+<h1>app_1 — Magyar történelem tanító segéd (AI)</h1>
+<form method="post" action="/generate/">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <button type="submit">Teszt generálása</button>
+</form>
+<hr>
+<h3>Minta tankönyvi szöveg (példa)</h3>
+<pre id="sample">Hunyadi Mátyás 1443-ban született. Uralkodása alatt több hadjáratot vezetett a törökök ellen.</pre>
+<script>document.querySelector('textarea').value = "Ide illeszd be a tankönyvi szöveget, kérlek!";</script>
+{% endblock %}
